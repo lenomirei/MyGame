@@ -56,12 +56,22 @@ func _parse_level_data(level_configuration: LevelConfiguration) -> bool:
 		return false
 	
 	var planet_scene: PackedScene = load("res://planet/planet.tscn")
+	var turret_scene: PackedScene = load("res://planet/turret.tscn")
 	var portal_script: Script = load("res://planet/portal.gd")
+	var turret_script: Script = load("res://planet/turret.gd")
 	for planet_data: PlanetInfo in planets_data:
-		var planet_node: Planet = planet_scene.instantiate()
+		var planet_node: Planet = null
+		match planet_data.planet_type:
+			Planet.PlanetType.PORTAL:
+				planet_node = planet_scene.instantiate()
+				planet_node.set_script(portal_script)
+			Planet.PlanetType.TURRET:
+				planet_node = turret_scene.instantiate()
+				planet_node.set_script(turret_script)
+			_:
+				planet_node = planet_scene.instantiate()
+		
 		planet_node.name = "Planet" + String.num(planet_data.id)
-		if planet_data.planet_type == Planet.PlanetType.PORTAL:
-			planet_node.set_script(portal_script)
 		planet_node.soldier_limit = planet_data.max_soldiers
 		level_soldiers_limit += planet_data.max_soldiers
 		planet_node.radius = planet_data.radius
