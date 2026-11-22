@@ -9,7 +9,6 @@ resource_local_to_scene = true
 radius = 150.0
 
 [node name="Planet" unique_id=2022963055 instance=ExtResource("1_a1q2u")]
-type = 2
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=201935307]
 shape = SubResource("CircleShape2D_o2drr")
