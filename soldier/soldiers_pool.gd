@@ -42,11 +42,14 @@ func _get_soldier() -> Soldier:
 	else:
 		soldier = idle.pop_back()
 	using[soldier] = true
+	soldier._stand_by()
 	return soldier
 
 func _release_soldier(soldier: Soldier) -> void:
 	print_debug("release soldier, idle size: %d, using size: %d" % [idle.size(), using.size()])
 	if using.has(soldier):
+		soldier.get_parent().remove_child(soldier)
+		soldier._idle()
 		using.erase(soldier)
 		idle.append(soldier)
 

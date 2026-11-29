@@ -40,9 +40,7 @@ func _on_attack_area_body_entered(body: Node) -> void:
 		return
 
 	var soldier: Soldier = body as Soldier
-	if soldier.faction != master_faction && ready_to_attack:
+	if soldier.master_faction != master_faction && ready_to_attack:
 		ready_to_attack = false
-		soldier.reparent.call_deferred(self)
 		SoldiersPool.get_instance()._release_soldier(soldier)
-		remove_child.call_deferred(soldier)
 		attack_timer.start()

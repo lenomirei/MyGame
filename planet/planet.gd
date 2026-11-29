@@ -296,3 +296,9 @@ func _on_body_entered(body: Node2D) -> void:
 	soldier._stand_by()
 	call_deferred("_receive_soldiers", soldier)
 	
+func _soldier_died(soldier: Soldier) -> void:
+	if soldiers_map.has(soldier.master_faction):
+		var faction_info: PlanetFactionSoldierInfo = soldiers_map[soldier.master_faction]
+		if soldier in faction_info.soldiers:
+			faction_info.soldiers.erase(soldier)
+			_update_soldiers_information()
